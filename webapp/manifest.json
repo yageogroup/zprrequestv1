@@ -1,0 +1,188 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zprrequestv1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.23.0",
+      "toolsId": "fcd964b3-3143-41bb-8efa-79a4138e1835"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_prreq_form/srvd/sap/zsd_prreq_form/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zprrequestv1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZP_PRREQ_FORMList",
+          "target": "ZP_PRREQ_FORMList"
+        },
+        {
+          "pattern": "ZP_PRREQ_FORM({key}):?query:",
+          "name": "ZP_PRREQ_FORMObjectPage",
+          "target": "ZP_PRREQ_FORMObjectPage"
+        },
+        {
+          "pattern": "ZP_PRREQ_FORM({key})/_item({key2}):?query:",
+          "name": "ZP_PRREQ_ITEM_FORMObjectPage",
+          "target": "ZP_PRREQ_ITEM_FORMObjectPage"
+        }
+      ],
+      "targets": {
+        "ZP_PRREQ_FORMList": {
+          "type": "Component",
+          "id": "ZP_PRREQ_FORMList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZP_PRREQ_FORM",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZP_PRREQ_FORM": {
+                  "detail": {
+                    "route": "ZP_PRREQ_FORMObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  },
+                  "actions": {
+                    "upload": {
+                      "press": "zprrequestv1.ext.controller.Upload.uploadHandler",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "AI Extraction"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZP_PRREQ_FORMObjectPage": {
+          "type": "Component",
+          "id": "ZP_PRREQ_FORMObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZP_PRREQ_FORM",
+              "navigation": {
+                "_item": {
+                  "detail": {
+                    "route": "ZP_PRREQ_ITEM_FORMObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZP_PRREQ_ITEM_FORMObjectPage": {
+          "type": "Component",
+          "id": "ZP_PRREQ_ITEM_FORMObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZP_PRREQ_FORM/_item"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
